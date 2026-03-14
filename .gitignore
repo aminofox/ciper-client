@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.tauri/
+src-tauri/target/
+*.local
+.env
+grpc-sidecar/node_modules/

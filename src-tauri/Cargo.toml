@@ -1,0 +1,39 @@
+[package]
+name = "ciper-client"
+version = "0.1.0"
+description = "Lightweight multi-protocol API client"
+authors = []
+license = ""
+repository = ""
+default-run = "ciper-client"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "ciper_client_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "ciper-client"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-http = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+keyring = { version = "2", features = [] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

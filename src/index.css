@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* amber token highlight — warm gold, readable on dark */
+    --var-token: 43 100% 65%;
+    --var-token-bg: 43 100% 65% / 0.18;
+    --background: 222 14% 12%;
+    --foreground: 210 40% 92%;
+    --card: 222 14% 15%;
+    --card-foreground: 210 40% 92%;
+    --popover: 222 14% 14%;
+    --popover-foreground: 210 40% 92%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 14% 20%;
+    --secondary-foreground: 210 40% 92%;
+    --muted: 222 14% 18%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 222 14% 22%;
+    --accent-foreground: 210 40% 92%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 14% 22%;
+    --input: 222 14% 18%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+  }
+
+  .light {
+    /* amber token highlight — deep amber-700, strong contrast on white */
+    --var-token: 26 90% 34%;
+    --var-token-bg: 38 100% 50% / 0.15;
+    /* page background: very light blue-gray so it's not stark white */
+    --background: 210 20% 96%;
+    --foreground: 222 47% 10%;
+    /* cards/panels: pure white for elevation contrast against background */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 10%;
+    --primary: 217 80% 38%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 20% 90%;
+    --secondary-foreground: 222 47% 10%;
+    /* muted: slightly darker than background */
+    --muted: 210 20% 92%;
+    --muted-foreground: 215 20% 38%;
+    /* accent: clearly visible hover/selected state */
+    --accent: 217 50% 90%;
+    --accent-foreground: 222 47% 10%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 210 40% 98%;
+    /* visible but not harsh borders */
+    --border: 214 20% 80%;
+    /* input background: white so text is easy to see */
+    --input: 0 0% 100%;
+    --ring: 217 91% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Allow text selection in editors and inputs */
+  input, textarea, [contenteditable], .selectable {
+    user-select: text;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground;
+}
+
+/* CodeMirror theme overrides */
+.cm-editor {
+  height: 100%;
+  font-size: 12px;
+}
+.cm-scroller {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace !important;
+}
